@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Colores de Organic Room (ver CLAUDE.md) */
+@theme inline {
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+
+  --color-noche: #071233;
+  --color-panel: #0B1A44;
+  --color-borde: #3B5A9A;
+  --color-celeste: #3DB5E6;
+  --color-dorado: #FFC857;
+  --color-verde: #4CD9A0;
+  --color-rojo: #FF5A6E;
+  --color-lavanda: #B58CFF;
+  --color-rosa: #FF8FB8;
+  --color-texto-suave: #A9BCE0;
+}
+
+html,
+body {
+  background: #071233;
+  color: #ffffff;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Texto del editor de guion (tipo Notion) */
+.editor-guion {
+  outline: none;
+  min-height: 240px;
+  caret-color: #3DB5E6;
+  color: #C9D6F0;
+  font-size: 13.5px;
+  line-height: 21px;
+}
+.editor-guion h3 {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #ffffff;
+}
+.editor-guion > :first-child {
+  margin-top: 0;
+}
+.editor-guion p {
+  margin-top: 4px;
+}
+.editor-guion strong {
+  font-weight: 600;
+  color: #ffffff;
+}
+.editor-guion ul {
+  margin-top: 4px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.editor-guion ul li::marker {
+  color: #3DB5E6;
+}
+.editor-guion li p {
+  margin-top: 2px;
+}
+.editor-guion p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: rgba(169, 188, 224, 0.5);
+}
+
+/* Barras de sonido de Jarvis mientras escucha */
+@keyframes onda {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.onda-barra {
+  animation: onda 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .onda-barra {
+    animation: none;
+  }
+}
